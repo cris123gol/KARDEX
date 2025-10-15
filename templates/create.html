@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>Crear persona</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input class="form-control" name="nombre" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Teléfono</label>
+      <input class="form-control" name="telefono">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Fecha de Nacimiento</label>
+      <input class="form-control" type="date" name="fecha_nac">
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

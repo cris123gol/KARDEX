@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="mb-4">✏️ Editar Persona</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Nombre</label>
+      <input class="form-control" name="nombre" required value="{{ persona.nombre }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Teléfono</label>
+      <input class="form-control" name="telefono" value="{{ persona.telefono }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Fecha de Nacimiento</label>
+      <input class="form-control" type="date" name="fecha_nac" value="{{ persona.fecha_nac }}">
+    </div>
+    <button class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+venv/
+kardex.db
+--pycache__/

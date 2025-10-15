@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">📋 Lista de Personas</h3>
+    <a href="{{ url_for('create') }}" class="btn btn-dark">+ Nueva Persona</a>
+  </div>
+
+  <table class="table table-bordered table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Fecha Nac.</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in personas %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.telefono }}</td>
+        <td>{{ p.fecha_nac or "-" }}</td>
+        <td>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('edit', persona_id=p.id) }}" class="btn btn-sm btn-primary">Editar</a>
+            <form action="{{ url_for('delete', persona_id=p.id) }}" method="post" onsubmit="return confirm('¿Eliminar registro?');">
+              <button class="btn btn-sm btn-danger">Eliminar</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="5" class="text-center text-muted">No hay registros disponibles.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
